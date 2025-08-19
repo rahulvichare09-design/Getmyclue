@@ -1,0 +1,379 @@
+Here’s a ready-to-paste, step-by-step Copilot prompt you can use to get Python code that generates an SVG very similar to the slide you shared. It explains the layout in detail so Copilot doesn’t need to see the image.
+
+
+---
+
+Prompt for Copilot (generate Python that outputs an SVG)
+
+You are a senior Python engineer. Write a single, runnable Python script that generates a clean, print-ready SVG replicating the following corporate “Executive Summary” one-pager layout. Use only the svgwrite library (no PIL, no seaborn, no external assets). The script must create executive_summary.svg in the working directory.
+
+1) What the image looks like (high-level)
+
+A landscape page that looks like a bank’s “Executive Summary” sheet. It has:
+
+A thin outer margin, a header with big title “Executive Summary” and a subtitle “Relationship Lending”.
+
+A left sidebar column titled “Summary Information” containing a stacked list of labeled key-value rows (some with Y/N boxes).
+
+A main content area on the right with several titled boxes (thin colored borders) such as “Deal Overview”, “Company Overview”, “Relationship Update”, “Deal Structure”, “Commitment Due / Expected Closing Date”, “Competitors”, “Credit Approval”, “Credit Standard Exceptions & Approval”, “Portfolio Management”, “Status of Diligence”, and “Key Issues for Consideration”. Each box has a small bold title and body text with placeholders.
+
+Small annotation badges/legends in the top right (e.g., “Page Responsibility”, colored keys) may be represented as simple rounded rectangles with text.
+
+
+No brand logos or real names—use placeholders only (e.g., “Company ABC”).
+
+2) Canvas, grid, and typography
+
+Canvas size: 1600 × 1000 px, white background.
+
+Margins: 40 px all around.
+
+Column layout:
+
+Left sidebar width = 420 px.
+
+Gutter between columns = 24 px.
+
+Right/main column = remaining width.
+
+
+Header block height: 120 px.
+
+Font family: system sans (e.g., Arial/Helvetica fallback).
+
+Font sizes:
+
+Page title: 36 px, bold
+
+Section title (sidebar/main box titles): 18 px, bold, uppercase
+
+Labels (sidebar rows): 14 px, bold
+
+Values/body text: 13 px, regular
+
+Tiny legends/badges: 12 px
+
+
+Line spacing: 1.2× font size for multi-line paragraphs.
+
+
+3) Color palette and strokes (consistent, accessible)
+
+Use these hex codes:
+
+Primary blue: #0B6EFD
+
+Accent red: #D92D20
+
+Accent orange: #F59E0B
+
+Neutral text: #1F2937 (dark gray)
+
+Muted text: #4B5563
+
+Divider gray: #D1D5DB
+
+Box border default: #2563EB (slightly darker blue)
+
+Background: #FFFFFF
+
+
+Stroke widths:
+
+Outer visual separators and box borders: 1.5 px
+
+Light row dividers: 1.0 px
+
+
+4) Header content (exact placement)
+
+Inside the header (top margin 40 px, left 40 px):
+
+Left area:
+
+Big title “Executive Summary” on first line.
+
+Subtitle “Relationship Lending” below it in 18 px, primary blue.
+
+
+Right area (top-right corner of the header):
+
+A small navy rectangle labeled “Page Responsibility: IBD” (use primary blue fill, white text, 10 px padding, 10 px corner radius).
+
+A tiny “legend” row with 3 colored keys:
+
+blue—“will remain manual”
+
+orange—“can pull from D2 Dataset”
+
+red—“needs pulled from ROE or MAL or DWL” Render each legend as a rounded rectangle with the fill color and white text.
+
+
+
+
+5) Left sidebar (“Summary Information”)
+
+Container: a rounded rectangle panel (no fill, blue border).
+
+Title bar: “Summary Information” (18 px bold, uppercase) near the top-left inside the panel.
+
+Inside the panel, draw stacked row blocks (each ~40 px tall) with label on the left and value on the right. Light gray dividers between rows.
+
+Provide 16–18 example rows. Use sample labels/values like:
+
+“IBD Coverage Group:” — “Region:”
+
+“IBD:” — “MSA:”
+
+“LAF/FCM:” — “ECM:”
+
+“Derivatives:” — “SLG:”
+
+“Client Segmentation:” — “CLARC Risk Category:”
+
+“Type of Lending:” — “Bilateral: [Y] / [N]” (draw small square checkboxes; mark Y as checked)
+
+“LMJV:” — “[Y] / [N]”
+
+“Corporate Screening Report:” — “Existing Client: [Y]/[N] • Level 1”
+
+“Company on Debt Restricted List:” — “[Y]/[N]”
+
+“Affiliated Party Transaction:” — “[Y]/[N]”
+
+“D2 Deal ID:” — “ID1000598270”
+
+“Conflict Clearance:” — “Pending”
+
+“Status of Onboarding:” — “In Progress”
+
+
+For Y/N, draw two 12×12 px squares with a tick in the chosen one.
+
+
+6) Main content (right column)
+
+Create vertically stacked titled boxes with consistent styling:
+
+Box border: blue, 1.5 px; corner radius 6 px; title in small bold uppercase.
+
+Internal padding: 14 px.
+
+Vertical spacing between boxes: 12 px.
+
+
+Add these boxes with approximate heights and placeholder content:
+
+1. Deal Team Approval / Deal Overview (height ~160 px)
+
+2–3 short bullet-style lines like “Company ABC is extending its $700MM 5-year revolving credit facility…”
+
+
+
+2. Company Overview (height ~90 px)
+
+One paragraph placeholder.
+
+
+
+3. Relationship Update (height ~100 px)
+
+2–3 lines noting strength of relationship since [YEAR].
+
+
+
+4. Global Size / MS Request / MS Expected Allocation (height ~110 px)
+
+A compact 2-column key–value grid with example amounts and rates.
+
+
+
+5. Deal Structure (height ~110 px)
+
+Short bullets with tenor, margins, fees.
+
+
+
+6. Commitment Due / Expected Closing Date (height ~80 px)
+
+Single line placeholders with [Month]/[Day].
+
+
+
+7. Competitors (height ~80 px)
+
+Example peer banks listed inline.
+
+
+
+8. Credit Approval (Filled by Credit) (height ~110 px)
+
+“Final Approval: [ ]” and multiple “Exception: Yes/No” style lines.
+
+
+
+9. Credit Standard Exceptions & Approval (height ~90 px)
+
+
+10. Portfolio Management (height ~160 px)
+
+Two sub-sections:
+
+“Mark / Wallet Share”—placeholder lines
+
+“Realized Revenue / Share / Realized ROE”—placeholder lines
+
+
+
+
+11. Concurrent Transaction Fee / Forward PWRR / Wallet Share (height ~120 px)
+
+
+12. Status of Diligence (height ~90 px)
+
+
+13. Key Issues for Consideration (height ~120 px)
+
+
+
+If vertical space runs out, reduce some box heights slightly to fit while maintaining spacing.
+
+7) Reusable helpers (required)
+
+Write small helper functions to keep code clean:
+
+draw_titled_box(dwg, insert, size, title, body_lines) — draws a rounded rectangle panel with a bold title and body text lines.
+
+draw_sidebar_panel(dwg, insert, size, title, rows) — draws the left “Summary Information” panel with stacked rows.
+
+checkbox(dwg, x, y, checked=False, label=None) — draws a 12×12 square with optional tick and an optional text label beside it.
+
+legend_chip(dwg, x, y, text, fill) — rounded rectangle with white text, used in the header and footer legends.
+
+
+Ensure each helper uses the palette and fonts consistently.
+
+8) Data model (easy to edit)
+
+At the top of the script, define a Python dict like:
+
+DATA = {
+  "page": {"title": "Executive Summary", "subtitle": "Relationship Lending"},
+  "sidebar_rows": [
+    {"label": "IBD Coverage Group", "value": "Region: APAC"},
+    {"label": "Bilateral", "value": {"type": "yn", "yes": True}},
+    ...
+  ],
+  "main_boxes": [
+    {"title": "Deal Overview", "lines": ["Company ABC is extending its $700MM 5-year RC...", "MS expected allocation back to $44MM", "..."]},
+    {"title": "Company Overview", "lines": ["Company ABC is a leading manufacturing company..."]},
+    ...
+  ]
+}
+
+Support three value types in the sidebar:
+
+plain string,
+
+{type: "yn", yes: True/False} for Y/N render,
+
+{type: "list", items: [...]} to render comma-separated.
+
+
+9) Layout math (explicit coordinates)
+
+Header frame: (x=40, y=40, w=1520, h=120)
+
+Sidebar frame: (x=40, y=40+120+12, w=420, h=1000-40-120-12-40)
+
+Main frame: (x=40+420+24, y=40+120+12, w=1600-40-(40+420+24), h=same as sidebar) Keep all content inside these frames with internal padding.
+
+
+10) Visual details & polish (must-haves)
+
+Align text to pixel grid; no blurry strokes (use integer coordinates).
+
+Use consistent padding and line spacing.
+
+Titles in uppercase; body text left-aligned; bullet lines prefixed with a short “–”.
+
+Draw faint row dividers in the sidebar (1 px gray).
+
+Where values are long, allow soft wrapping within the available width.
+
+
+11) Script behavior & dependencies
+
+Import svgwrite and create the file; include a short if __name__ == "__main__": runnable block.
+
+If svgwrite is missing, print a helpful message: pip install svgwrite.
+
+Do not fetch fonts or images from the internet.
+
+Output file name: executive_summary.svg.
+
+
+12) Acceptance criteria
+
+Running the script produces an SVG that:
+
+Has the header, sidebar, and right-column boxes as described.
+
+Uses the specified palette and sizes.
+
+Renders at 1600×1000 px with clean lines and readable text.
+
+Contains at least 13 titled boxes in the main column and ~16 sidebar rows.
+
+
+The code is organized, commented, and easy to tweak (DATA dict + helpers).
+
+
+13) Nice-to-have (if simple)
+
+Add a thin footer line at the bottom with muted small text: “COMPANY NAME — INTERNAL USE ONLY”.
+
+Add a tiny page number “2” at bottom-right (muted).
+
+
+Generate the full Python script now.
+
+
+---
+
+Optional follow-up prompts you can use with Copilot
+
+1. Change palette or sizes
+
+
+
+> Update the script to accept PALETTE and SIZES dicts at the top, and read all colors, stroke widths, and font sizes from them so I can tweak styles centrally.
+
+
+
+2. Export PNG too
+
+
+
+> Add an optional step (guarded by a flag) that uses cairosvg to render executive_summary.svg to executive_summary.png at 2× scale. If cairosvg is missing, print the pip install cairosvg hint.
+
+
+
+3. Dynamic content
+
+
+
+> Expose DATA fields for all text so I can populate from a JSON file. Add a --data path.json CLI arg. If omitted, use the in-file DATA.
+
+
+
+4. Tighter spacing
+
+
+
+> Reduce vertical spacing so all boxes fit comfortably even if a few lines grow; implement simple text wrapping within box width.
+
+
+
+Use the main prompt first; then apply any follow-ups as needed.
+
